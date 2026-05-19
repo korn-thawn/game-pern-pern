@@ -11,7 +11,8 @@ export function SocketProvider({ children }) {
   const [rejoinResult, setRejoinResult] = useState(null);
 
   useEffect(() => {
-    const socket = io("http://localhost:3000", { autoConnect: true });
+    const socketUrl = import.meta.env.DEV ? "http://localhost:3000" : undefined;
+    const socket = io(socketUrl, { autoConnect: true });
     socketRef.current = socket;
 
     socket.on("connect", () => {

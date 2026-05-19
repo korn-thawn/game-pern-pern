@@ -5,6 +5,18 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.1.1] - 2026-05-19
+
+### Fixed
+- Serve React static build from Express so Render deployment no longer returns 404
+- SPA catch-all route added so React Router deep links work on production
+- Socket.io URL now uses same-origin on production (was hardcoded to localhost)
+
+### Build
+- Added `npm run build` script (`cd client && npm install && npm run build`) for Render
+
+---
+
 ## [1.1.0] - 2026-05-19
 
 ### Added

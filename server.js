@@ -1,8 +1,10 @@
 const express = require("express");
 const http = require("http");
+const path = require("path");
 const { Server } = require("socket.io");
 
 const app = express();
+app.use(express.static(path.join(__dirname, "client/dist")));
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: "*" } });
 
@@ -1116,6 +1118,10 @@ io.on("connection", socket => {
       broadcast(room, "player_left", { name: player.name, room: getPublicRoom(room) });
     }, 30_000);
   });
+});
+
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "client/dist/index.html"));
 });
 
 server.listen(PORT, () => console.log(`Werewolf server running on port ${PORT}`));
