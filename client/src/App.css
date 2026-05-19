@@ -1,0 +1,309 @@
+/* ---- reset & base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #22273a;
+  --accent: #7c6af7;
+  --accent2: #a78bfa;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --warn: #f59e0b;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --radius: 12px;
+}
+
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, sans-serif; min-height: 100vh; }
+main { max-width: 720px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+
+/* ---- navbar ---- */
+.navbar { display: flex; align-items: center; gap: 1.5rem; padding: .75rem 1.5rem; background: var(--surface); border-bottom: 1px solid #ffffff10; }
+.navbar-brand { font-weight: 700; font-size: 1.1rem; margin-right: auto; }
+.navbar-links { display: flex; gap: 1rem; }
+.navbar-links a { color: var(--muted); text-decoration: none; font-size: .95rem; transition: color .2s; }
+.navbar-links a:hover, .navbar-links a.active { color: var(--accent2); }
+.conn-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.conn-dot.on  { background: var(--success); box-shadow: 0 0 6px var(--success); }
+.conn-dot.off { background: var(--danger); }
+
+/* ---- page ---- */
+.page { padding: 1rem 0; }
+.page h1 { font-size: 1.8rem; margin-bottom: .5rem; }
+.page .sub { color: var(--muted); margin-bottom: 1.5rem; }
+
+/* ---- game select ---- */
+.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.game-card { background: var(--surface); border: 1px solid #ffffff10; border-radius: var(--radius); padding: 1.5rem 1rem; text-align: center; cursor: pointer; transition: transform .2s, border-color .2s; position: relative; }
+.game-card.available:hover { transform: translateY(-4px); border-color: var(--accent); }
+.game-card.locked { opacity: .4; cursor: not-allowed; }
+.game-icon { font-size: 2.5rem; display: block; margin-bottom: .75rem; }
+.game-card h2 { font-size: 1.1rem; margin-bottom: .4rem; }
+.game-card p  { font-size: .85rem; color: var(--muted); }
+.game-card small { font-size: .75rem; color: var(--muted); display: block; margin-top: .4rem; }
+.soon-badge { position: absolute; top: .6rem; right: .6rem; background: var(--surface2); color: var(--muted); font-size: .65rem; padding: .2rem .5rem; border-radius: 999px; }
+
+/* ---- settings ---- */
+.settings-section { background: var(--surface); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem; }
+.settings-section h2 { font-size: .85rem; color: var(--muted); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: .05em; }
+.settings-section label { display: flex; flex-direction: column; gap: .4rem; margin-bottom: .75rem; font-size: .9rem; }
+.toggle-row { flex-direction: row !important; align-items: center; justify-content: space-between; }
+.slider-header { display: flex; justify-content: space-between; }
+.slider-val { color: var(--accent2); }
+input[type="text"], input[type="range"] { width: 100%; }
+input[type="text"] { background: var(--bg); border: 1px solid #ffffff20; border-radius: 8px; padding: .5rem .75rem; color: var(--text); font-size: .95rem; }
+input[type="text"]:focus { outline: none; border-color: var(--accent); }
+input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+
+/* ---- lobby ---- */
+.lobby .field { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; font-size: .9rem; }
+.btn-group { display: flex; gap: .75rem; margin-top: .5rem; flex-wrap: wrap; }
+.form-block { display: flex; flex-direction: column; gap: .75rem; margin-top: .75rem; }
+.room-code-box { display: flex; align-items: center; gap: .75rem; background: var(--surface2); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+.room-code-box span { color: var(--muted); font-size: .9rem; }
+.room-code-box strong { font-size: 1.8rem; letter-spacing: .15em; flex: 1; }
+.player-list h3 { color: var(--muted); font-size: .85rem; margin-bottom: .5rem; }
+.player-row { display: flex; align-items: center; gap: .5rem; background: var(--surface); border-radius: 8px; padding: .6rem 1rem; margin-bottom: .4rem; }
+.waiting-text { color: var(--muted); text-align: center; margin-top: 1rem; }
+
+/* ---- game header ---- */
+.game-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; gap: 1rem; }
+.phase-info { display: flex; flex-direction: column; gap: .25rem; }
+.phase-label { font-size: 1.3rem; font-weight: 700; }
+.phase-desc  { font-size: .85rem; color: var(--muted); }
+.game-header-right { display: flex; align-items: center; gap: .75rem; }
+
+/* ---- phase timer ---- */
+.phase-timer { display: flex; align-items: center; justify-content: center; }
+.phase-timer.urgent { animation: pulse-red 1s ease-in-out infinite; }
+@keyframes pulse-red { 0%,100% { filter: drop-shadow(0 0 0px #ef4444); } 50% { filter: drop-shadow(0 0 12px #ef4444); } }
+
+/* ---- skip button ---- */
+.btn-skip { background: var(--surface2); border: 1px solid #ffffff20; color: var(--text); border-radius: 8px; padding: .45rem .9rem; font-size: .85rem; font-weight: 600; cursor: pointer; transition: border-color .2s, background .2s; white-space: nowrap; }
+.btn-skip:hover { border-color: var(--warn); color: var(--warn); }
+
+/* ---- role mini-card ---- */
+.role-mini-card { display: inline-flex; align-items: center; gap: .5rem; background: var(--surface); border: 1.5px solid; border-radius: 8px; padding: .5rem 1rem; cursor: pointer; font-size: .9rem; font-weight: 600; transition: opacity .2s; margin-bottom: 1rem; }
+.role-mini-card:hover { opacity: .8; }
+.role-mini-icon { font-size: 1.2rem; }
+.dead-tag { font-size: .75rem; color: var(--muted); margin-left: .25rem; }
+
+/* ---- event banner ---- */
+.event-banner { background: var(--surface2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: .6rem 1rem; font-size: .9rem; margin-bottom: 1rem; }
+
+/* ---- seer popup ---- */
+.seer-popup { background: #0c1a3a; border: 1px solid #3b82f6; border-radius: var(--radius); padding: .75rem 1rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; }
+.seer-popup button { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; }
+
+/* ---- player grid ---- */
+.player-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .75rem; margin-bottom: 1.25rem; }
+.player-tile { background: var(--surface); border: 2px solid transparent; border-radius: var(--radius); padding: 1rem .75rem; text-align: center; position: relative; transition: border-color .2s, transform .15s; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.player-tile.clickable { cursor: pointer; }
+.player-tile.clickable:hover { border-color: var(--accent); transform: translateY(-2px); }
+.player-tile.selected { border-color: var(--accent2); background: var(--surface2); box-shadow: 0 0 16px rgba(124,106,247,.3); }
+.player-tile.dead { opacity: .3; }
+.player-tile.is-me { border-color: #ffffff18; }
+.tile-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--surface2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 700; }
+.tile-name { font-size: .85rem; font-weight: 500; }
+.me-tag { font-size: .65rem; color: var(--accent2); background: rgba(124,106,247,.2); padding: .1rem .4rem; border-radius: 999px; }
+.dead-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; background: rgba(0,0,0,.4); border-radius: var(--radius); }
+.voted-dot { position: absolute; top: .45rem; right: .45rem; width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+
+/* ---- action bar ---- */
+.action-bar { background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius); padding: 1rem; margin-bottom: 1rem; text-align: center; }
+.action-prompt { color: var(--muted); font-size: .9rem; margin-bottom: .75rem; }
+.action-done { background: var(--surface); border-radius: var(--radius); padding: .75rem 1rem; text-align: center; color: var(--success); font-size: .9rem; margin-bottom: 1rem; }
+
+/* ---- game log ---- */
+.game-log { background: var(--surface); border-radius: var(--radius); padding: 1rem; max-height: 220px; overflow-y: auto; margin-top: 1rem; }
+.game-log h3 { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: .6rem; }
+.log-empty { color: var(--muted); font-size: .85rem; }
+.log-row { display: flex; gap: .75rem; padding: .3rem 0; border-bottom: 1px solid #ffffff06; font-size: .82rem; }
+.log-time { color: var(--muted); flex-shrink: 0; }
+
+/* ---- game over ---- */
+.game-over { text-align: center; }
+.game-over-title { font-size: 2.2rem; margin-bottom: .5rem; }
+.game-over-sub { color: var(--muted); margin-bottom: 1.5rem; font-size: .95rem; }
+.reveal-list { margin: 0 auto 2rem; max-width: 380px; }
+.reveal-row { display: flex; justify-content: space-between; align-items: center; background: var(--surface); border-radius: 8px; padding: .6rem 1rem; margin-bottom: .4rem; }
+.reveal-row.dead { opacity: .45; }
+.reveal-name { font-weight: 500; }
+.role-badge { padding: .25rem .75rem; border-radius: 999px; font-size: .82rem; display: flex; align-items: center; gap: .3rem; }
+.role-badge.werewolf { background: #7f1d1d; color: #fca5a5; }
+.role-badge.seer     { background: #1e3a5f; color: #93c5fd; }
+.role-badge.villager { background: #14532d; color: #86efac; }
+
+/* ---- role table (settings) ---- */
+.role-table { display: flex; flex-direction: column; gap: .35rem; }
+.role-table-row { display: flex; gap: .75rem; padding: .35rem 0; border-bottom: 1px solid #ffffff08; font-size: .85rem; }
+.role-table-count { color: var(--muted); flex-shrink: 0; width: 45px; }
+.role-table-roles { flex: 1; }
+
+/* ---- night wait ---- */
+.night-wait { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: 1.5rem; color: var(--muted); text-align: center; }
+.night-wait span { font-size: 2rem; }
+.night-wait p { font-size: .9rem; line-height: 1.6; }
+
+/* ---- can't protect ---- */
+.player-tile.cant-protect { opacity: .4; cursor: not-allowed; }
+.cant-tag { position: absolute; top: .4rem; right: .4rem; font-size: .75rem; }
+
+/* ---- witch panel ---- */
+.witch-victim { background: rgba(239,68,68,.15); border: 1px solid rgba(239,68,68,.3); border-radius: 8px; padding: .5rem .75rem; font-size: .9rem; margin-bottom: .75rem; }
+.witch-btns { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.btn-potion { padding: .5rem 1rem; border: 1px solid; border-radius: 8px; cursor: pointer; font-size: .85rem; font-weight: 600; transition: all .2s; }
+.btn-potion.heal { background: rgba(34,197,94,.1); border-color: #22c55e; color: #86efac; }
+.btn-potion.poison { background: rgba(239,68,68,.1); border-color: #ef4444; color: #fca5a5; }
+.btn-potion.active { box-shadow: 0 0 12px currentColor; }
+.witch-actions { display: flex; gap: .5rem; }
+.action-sub { font-size: .85rem; color: var(--accent2); margin-bottom: .5rem; text-align: center; }
+
+/* ---- general modal ---- */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.8); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 1rem; }
+.modal-box { background: var(--surface); border: 1px solid #ffffff18; border-radius: 16px; padding: 2rem 1.5rem; max-width: 360px; width: 100%; text-align: center; display: flex; flex-direction: column; gap: 1rem; animation: card-in .3s ease; }
+
+/* ---- lover modal ---- */
+.lover-icon { font-size: 3rem; }
+.lover-name { font-size: 1.5rem; font-weight: 700; color: #f9a8d4; }
+.lover-note { color: var(--muted); font-size: .9rem; }
+
+/* ---- hunter modal ---- */
+.hunter-icon { font-size: 3rem; }
+.hunter-modal h2 { color: #fbbf24; }
+.hunter-targets { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.hunter-target-btn { flex: 1; min-width: 100px; }
+
+/* ---- role card modal ---- */
+.role-card-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.75); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 1rem; animation: fade-in .25s ease; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.role-card { position: relative; border: 1.5px solid; border-radius: 20px; padding: 2rem 1.5rem 1.5rem; width: 100%; max-width: 320px; display: flex; flex-direction: column; align-items: center; gap: .75rem; animation: card-in .35s cubic-bezier(.34,1.56,.64,1); }
+@keyframes card-in { from { opacity: 0; transform: scale(.8) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+/* old class aliases kept for safety */
+.role-card-corner { position: absolute; font-size: .75rem; color: #ffffff30; }
+.top-left  { top: .75rem; left: .75rem; }
+.top-right { top: .75rem; right: .75rem; }
+.bot-left  { bottom: .75rem; left: .75rem; }
+.bot-right { bottom: .75rem; right: .75rem; }
+
+/* rc-* new classes */
+.rc-corner { position: absolute; font-size: .75rem; color: #ffffff30; }
+.rc-corner.tl { top: .75rem; left: .75rem; }
+.rc-corner.tr { top: .75rem; right: .75rem; }
+.rc-corner.bl { bottom: .75rem; left: .75rem; }
+.rc-corner.br { bottom: .75rem; right: .75rem; }
+.rc-team { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; border: 1px solid; border-radius: 999px; padding: .25rem .75rem; }
+.rc-art { width: 140px; height: 140px; display: flex; align-items: center; justify-content: center; margin: .25rem 0; }
+.rc-img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+.rc-emoji { font-size: 5rem; line-height: 1; }
+.rc-name { font-size: 1.8rem; font-weight: 800; text-align: center; }
+.rc-divider { width: 60%; height: 1px; margin: .1rem 0; }
+.rc-row { width: 100%; background: rgba(255,255,255,.06); border-radius: 8px; padding: .6rem .8rem; }
+.rc-label { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .2rem; font-weight: 700; }
+.rc-row p { font-size: .85rem; color: var(--text); line-height: 1.5; }
+.rc-tip { width: 100%; background: rgba(255,255,255,.04); border-radius: 8px; padding: .5rem .75rem; font-size: .8rem; color: var(--muted); line-height: 1.4; display: flex; gap: .4rem; }
+.rc-btn { width: 100%; margin-top: .25rem; border-radius: 10px; padding: .7rem; font-size: 1rem; }
+
+/* ---- buttons ---- */
+.btn-primary, .btn-secondary, .btn-ghost, .btn-small {
+  padding: .6rem 1.25rem; border: none; border-radius: 8px;
+  font-size: .95rem; font-weight: 600; cursor: pointer; transition: opacity .2s, transform .1s;
+}
+.btn-primary   { background: var(--accent); color: #fff; }
+.btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid #ffffff20; }
+.btn-ghost     { background: transparent; color: var(--muted); }
+.btn-small     { padding: .3rem .7rem; font-size: .8rem; background: var(--surface2); color: var(--text); }
+button:hover:not(:disabled) { opacity: .85; }
+button:active:not(:disabled) { transform: scale(.97); }
+button:disabled { opacity: .35; cursor: not-allowed; }
+
+/* ---- misc ---- */
+.badge { font-size: .7rem; padding: .15rem .45rem; border-radius: 999px; }
+.badge.host { background: var(--accent); color: #fff; }
+.badge.bot { background: #334155; color: #94a3b8; }
+.badge.disconn { background: #1c1a06; color: var(--warn); }
+.error { color: var(--danger); font-size: .9rem; margin-top: .5rem; }
+
+/* ---- bot controls ---- */
+.bot-controls { background: var(--surface); border-radius: var(--radius); padding: 1rem 1.25rem; margin: .75rem 0; }
+.bot-controls h3 { font-size: .85rem; color: var(--muted); margin-bottom: .75rem; }
+.bot-row { display: flex; align-items: center; gap: 1rem; }
+.bot-count { font-size: 1rem; font-weight: 600; min-width: 60px; text-align: center; }
+
+/* ---- role selector (lobby) ---- */
+.role-selector { background: var(--surface); border-radius: var(--radius); padding: 1.25rem; margin: .75rem 0; }
+.role-selector h3 { font-size: .9rem; font-weight: 700; margin-bottom: .4rem; }
+.role-selector-fixed { font-size: .8rem; color: var(--muted); margin-bottom: 1rem; }
+.role-toggle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .5rem; }
+.role-toggle { display: flex; align-items: center; gap: .5rem; padding: .5rem .75rem; border: 1.5px solid #ffffff18; border-radius: 8px; background: var(--surface2); color: var(--muted); font-size: .85rem; cursor: pointer; transition: all .2s; }
+.role-toggle:hover:not(.disabled) { border-color: var(--accent); color: var(--text); }
+.role-toggle.on { border-color: var(--accent); background: rgba(124,106,247,.15); color: var(--text); }
+.role-toggle.disabled { opacity: .35; cursor: not-allowed; }
+.rt-icon { font-size: 1.1rem; }
+.rt-name { font-size: .8rem; }
+.role-selector-readonly { background: var(--surface); border-radius: var(--radius); padding: .75rem 1rem; margin: .5rem 0; }
+.role-selector-readonly p { font-size: .85rem; color: var(--muted); }
+
+/* ---- disconnected indicator (player tile) ---- */
+.disconn-tag { position: absolute; top: .4rem; left: .4rem; font-size: .7rem; }
+
+/* ---- Doraemon game ---- */
+.dora-header { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; }
+.dora-progress-bar { flex: 1; height: 10px; background: var(--surface2); border-radius: 999px; overflow: hidden; }
+.dora-progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 999px; transition: width .4s ease; }
+.dora-progress-label { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.dora-k-count { font-size: .8rem; color: #fbbf24; white-space: nowrap; }
+
+.dora-turn-info { text-align: center; margin-bottom: .75rem; font-size: .95rem; }
+.dora-turn-active { color: var(--success); font-weight: 700; font-size: 1.05rem; }
+.dora-turn-waiting { color: var(--muted); }
+
+.dora-draw-btn { width: 100%; padding: 1rem; font-size: 1.1rem; margin-bottom: .75rem; }
+
+.dora-card-area { display: flex; gap: 1rem; align-items: flex-start; background: var(--surface); border-radius: var(--radius); padding: 1rem; margin-bottom: .75rem; }
+.dora-card { width: 72px; min-width: 72px; height: 100px; border-radius: 8px; border: 2px solid #ffffff20; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff; position: relative; padding: .25rem; }
+.dora-card.red { color: #dc2626; border-color: #fca5a5; }
+.dora-card.black { color: #111; border-color: #94a3b8; }
+.dora-card-corner { font-size: .75rem; font-weight: 700; position: absolute; line-height: 1; }
+.dora-card-corner.top { top: .25rem; left: .35rem; }
+.dora-card-corner.bot { bottom: .25rem; right: .35rem; transform: rotate(180deg); }
+.dora-card-suit-big { font-size: 1.8rem; line-height: 1; }
+.dora-card-info { flex: 1; }
+.dora-rule-text { font-size: .9rem; line-height: 1.5; color: var(--text); margin-bottom: .5rem; }
+
+.dora-k-reveal { background: rgba(251,191,36,.1); border: 1px solid #fbbf2440; border-radius: 8px; padding: .6rem .75rem; margin-top: .5rem; }
+.dora-k-reveal-title { font-size: .85rem; font-weight: 700; color: #fbbf24; margin-bottom: .4rem; }
+.dora-k-parts { display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; }
+
+.dora-drink-targets { background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.25); border-radius: var(--radius); padding: .75rem 1rem; margin-bottom: .75rem; }
+.dora-drink-targets h4 { font-size: .85rem; color: #fca5a5; margin-bottom: .5rem; }
+.dora-drink-row { display: flex; justify-content: space-between; align-items: center; padding: .25rem 0; font-size: .9rem; }
+.dora-drink-name { color: var(--text); }
+.dora-drink-amount { color: #fca5a5; font-weight: 700; }
+
+.dora-action-panel { background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius); padding: .75rem 1rem; margin-bottom: .75rem; }
+.dora-silence-panel { border-color: #9333ea; }
+.dora-btn-grid { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.dora-btn-grid .btn-secondary, .dora-btn-grid .btn-ghost { flex: 1; min-width: 80px; }
+.dora-violation-btn { font-size: .82rem; padding: .4rem .7rem; }
+
+.dora-next-btn { width: 100%; margin: .5rem 0; padding: .75rem; font-size: 1rem; }
+
+.dora-indicators { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+.dora-indicator-badge { font-size: .78rem; padding: .2rem .6rem; border-radius: 999px; }
+.dora-indicator-badge.buddy { background: rgba(219,39,119,.15); color: #f9a8d4; border: 1px solid rgba(219,39,119,.3); }
+.dora-indicator-badge.silence { background: rgba(147,51,234,.15); color: #d8b4fe; border: 1px solid rgba(147,51,234,.3); }
+
+.dora-active-row { background: rgba(124,106,247,.12) !important; border-left: 3px solid var(--accent); }
+
+.rule-editor-modal { max-width: 500px !important; max-height: 80vh; overflow-y: auto; text-align: left !important; }
+.rule-editor-list { display: flex; flex-direction: column; gap: .4rem; }
+.rule-editor-row { display: flex; align-items: center; gap: .5rem; }
+.rule-value-label { width: 28px; font-weight: 700; font-size: .9rem; color: var(--accent2); flex-shrink: 0; text-align: center; }
+.rule-text-input { flex: 1; background: var(--bg); border: 1px solid #ffffff20; border-radius: 6px; padding: .35rem .6rem; color: var(--text); font-size: .82rem; }
+.rule-text-input:focus { outline: none; border-color: var(--accent); }
+.rule-amount-input { width: 52px; background: var(--bg); border: 1px solid #ffffff20; border-radius: 6px; padding: .35rem .4rem; color: var(--text); font-size: .82rem; text-align: center; }
